@@ -146,6 +146,11 @@ if [ -f "$HOMEBREW_PREFIX/opt/kube-ps1/share/kube-ps1.sh" ]; then
 	source "$HOMEBREW_PREFIX/opt/kube-ps1/share/kube-ps1.sh"
 	PS1='$(kube_ps1)'$PS1
 fi
+
+# opencode
+export PATH=$HOME/.opencode/bin:$PATH
+
+# log execution time
 finishTime=$(date +%s%3N)
 execTime=$((finishTime - startTime))
 echo "zshrc startup took ${execTime}ms"
