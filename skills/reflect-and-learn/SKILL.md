@@ -26,7 +26,7 @@ What to look for in a session and what action(s) the session's content should le
 ### Creating New Skills
 Create a new skill when any of the following happens in a session:
 
-- A multi-step workflow is figured out through trial and error.
+- A multi-step workflow is figured out through trial and error. If the session solved it on the first try, it doesn't need a skill; record only the non-obvious facts as memories.
 - A mistake about intent or a bad assumption leads to a problem.
 - Some mistake was made in the syntax or semantics of a tool invocation.
 - The same shape of task appears across multiple sessions.
