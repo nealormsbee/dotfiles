@@ -1,0 +1,75 @@
+#!/usr/bin/env zsh
+
+# Update and clean up everything I use. Pass --speak to have each step read aloud.
+
+if [[ $1 == --speak ]]; then
+  if (( $+commands[say] )); then # osx
+    speechCommand=(say)
+  elif (( $+commands[spd-say] )); then # linux
+    speechCommand=(spd-say --wait)
+  else
+    echo "Can't --speak: neither say nor spd-say is installed" >&2
+  fi
+fi
+
+# Print a header for a step. The optional second argument is a phonetic version to speak instead.
+announce() {
+  local title="| $1 |"
+  local border=${(l:$#title::=:)}
+  print -rl -- $border $title $border
+  if (( $#speechCommand )); then
+    $speechCommand ${2:-$1}
+  fi
+}
+
+# update dnf packages (fedora)
+if (( $+commands[dnf] )); then
+  announce "Upgrading dnf packages" "Upgrading dee en eff packages"
+  sudo dnf -y upgrade --refresh
+
+  announce "Removing unused dnf dependencies" "Removing unused dee en eff dependencies"
+  sudo dnf -y autoremove
+fi
+
+# update oh-my-zsh
+announce "Updating oh-my-zsh" "Updating Oh Em Zee"
+ZSH="$HOME/.oh-my-zsh" zsh "$HOME/.oh-my-zsh/tools/upgrade.sh"
+
+# initialize zinit for this shell
+source "$HOME/.local/share/zinit/zinit.git/zinit.zsh"
+
+# update zinit
+announce "Updating zinit" "Updating Zee Init"
+zi self-update
+
+# update zinit plugins
+announce "Updating zinit plugins" "Updating Zee Init Plugins"
+zi update --parallel
+
+# update rust install via rustup
+announce "Updating rust"
+rustup update
+
+# update homebrew
+announce "Updating homebrew indexes"
+brew update
+
+# upgrade packages
+announce "Upgrading homebrew non-cask packages" "Upgrading homebrew see el eye tools"
+brew upgrade
+
+# upgrade casks
+announce "Upgrading homebrew cask packages" "Upgrading homebrew casks"
+brew upgrade --cask
+
+# remove old package versions
+announce "Removing old homebrew package versions"
+brew cleanup
+
+# restart background services
+announce "Restarting homebrew services"
+brew services restart --all
+
+# confirm system integrity
+announce "Running brew doctor"
+brew doctor
