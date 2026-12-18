@@ -25,7 +25,8 @@ vim.lsp.config("tsc", {
 	cmd = { "npx", "tsc", "--lsp", "--stdio" },
 })
 
--- Enable linters
+-- Enable language servers
+vim.lsp.enable("gopls")
 vim.lsp.enable("lua_ls")
 vim.lsp.enable("rust_analyzer")
 vim.lsp.enable("tsc")

@@ -4,29 +4,15 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
-local function comment()
-	local filetype = vim.bo.filetype
-	local keys
-	if
-		filetype == "typescriptreact"
-		or filetype == "typescript"
-		or filetype == "go"
-		or filetype == "c"
-		or filetype == "rust"
-		or filetype == "javascript"
-	then
-		keys = "I// <ESC>"
-	elseif filetype == "python" or filetype == "sh" then
-		keys = "I# <ESC>"
-	elseif filetype == "lua" then
-		keys = "I-- <ESC>"
-	end
-	vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(keys, true, true, true), "n", false)
-end
-
 -- general keymaps
 vim.keymap.set("n", "<leader>pv", "<cmd>Ex<cr>") -- open NetRW
-vim.keymap.set("n", "<leader>/", comment) -- comment the current line
+
+-- toggle comments with Ctrl-/, via the builtin gcc / gc mappings
+-- terminals without the kitty keyboard protocol send Ctrl-/ as Ctrl-_, so map both
+for _, key in ipairs({ "<C-/>", "<C-_>" }) do
+	vim.keymap.set("n", key, "gcc", { remap = true, desc = "Toggle comment line" })
+	vim.keymap.set("x", key, "gc", { remap = true, desc = "Toggle comment selection" })
+end
 
 -- lsp keymaps
 vim.keymap.set("n", "gd", vim.lsp.buf.definition) -- gd => go to symbol definition
