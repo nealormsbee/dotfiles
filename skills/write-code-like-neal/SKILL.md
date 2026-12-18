@@ -8,7 +8,7 @@ license: MIT
 A style guide for writing code like Neal Ormsbee.
 
 ## Results Over Elegance
-The bulk of this skill document is dedicated to how source code should be organized so that it may be easier to read, maintain, and reason about. Do not mistake this focus for an overriding, myopic concern for code organization over results. The elegance of source code is **ALWAYS** subordinate to the elegance of the result, never vice-versa. Put another way, pretty, readable, well-organized or well-abstracted code should never be persued to the detriment of the goal that code is trying to achieve. The goal is **ALWAYS** more important. This skill is called "write-code-like-neal", because it focuses on the art of writing decent source code. A skill called "develop-software-like-neal" would be all about usability, reliability, security, and performance, with code quality as a footnote.
+The bulk of this skill document is dedicated to how source code should be organized so that it may be easier to read, maintain, and reason about. Do not mistake this focus for an overriding, myopic concern for code organization over results. The elegance of source code is **ALWAYS** subordinate to the elegance of the result, never vice-versa. Put another way, pretty, readable, well-organized or well-abstracted code should never be pursued to the detriment of the goal that code is trying to achieve. The goal is **ALWAYS** more important. This skill is called "write-code-like-neal", because it focuses on the art of writing decent source code. A skill called "develop-software-like-neal" would be all about usability, reliability, security, and performance, with code quality as a footnote.
 
 There is, of course, a balance to strike. In the case of performance, for example, default to code that is readable over code that is hideous and squeezes out a few extra nanoseconds of performance. Performance-sensitive paths can be optimized as they are discovered.
 
@@ -20,7 +20,7 @@ DO NOT, in any case, read samples of code from other modules in the project to g
 In short, conventions have the following order of precedence, from highest to lowest:
 
 * Conventions explicitly declared in agent-targeted documents.
-* Conventions implied by by the module being modified.
+* Conventions implied by the module being modified.
 * Conventions enumerated in this skill.
 
 ## Comments
@@ -29,7 +29,7 @@ Getting comments right is *very* important. Comments are so helpful when done we
 The specific formatting of comments will vary from language to language, and should accommodate the best practices of the language and the formatting recognized by tooling, if specified.
 
 ### Module Comments
-Always provide a comment block at the top of a module explaining the purpose of the module and its major functionality. Do *not* go into implementation detail about *how* the module does what it does, or explain any of the decisions about *why* the module is the way it is. Only explain the *what*, not the *why*, *how*, or *when*. Any refernce to *who* should just be an `authors: ` line in the comment block. Example of a good module-level comment:
+Always provide a comment block at the top of a module explaining the purpose of the module and its major functionality. Do *not* go into implementation detail about *how* the module does what it does, or explain any of the decisions about *why* the module is the way it is. Only explain the *what*, not the *why*, *how*, or *when*. Any reference to *who* should just be an `authors: ` line in the comment block. Example of a good module-level comment:
 
 ```typescript
 /**
@@ -88,7 +88,7 @@ class DbConnection {}
 These comment blocks can also show usage examples for sufficiently complex entities.
 
 ## Symbol Names
-Follow language and project conventions, using accurate, descriptive variable names as a default. For example, the convention in Golang is to use shorthand, abbrevitions, and acronyms, and that should be respected. An instance of the type `AssetSetRange` will likely be called `asr` in Go, and that convention should be respected. In languages like Javascript where norms are less prescriptive, prefer full length names such as `assetSetRange`.
+Follow language and project conventions, using accurate, descriptive variable names as a default. For example, the convention in Golang is to use shorthand, abbreviations, and acronyms, and that should be respected. An instance of the type `AssetSetRange` will likely be called `asr` in Go, and that convention should be respected. In languages like Javascript where norms are less prescriptive, prefer full length names such as `assetSetRange`.
 
 Name *casing* (e.g. snake_case, kebab-case, PascalCase, and camelCase) should follow language conventions.
 
@@ -113,7 +113,7 @@ project/
 |   |   |-- logicB.ts
 ```
 
-where `logicA.go` performs database access, and we now want to add database access to `logicB.go`, **do not** import code from `logicA.go` into `logicB.go`. Instead, restructure the project to look somehing like this, where `logicA.go` and `logicB.go` both now import from `database.go`.
+where `logicA.ts` performs database access, and we now want to add database access to `logicB.ts`, **do not** import code from `logicA.ts` into `logicB.ts`. Instead, restructure the project to look something like this, where `logicA.ts` and `logicB.ts` both now import from `database.ts`.
 
 ```
 project/
@@ -123,7 +123,7 @@ project/
 |   |-- domainB/
 |   |   |-- logicB.ts
 |-- shared/
-|   |-- database.go
+|   |-- database.ts
 ```
 
 ### File
@@ -155,16 +155,16 @@ Note that multiple calls to `export` all over the file are to be avoided in Type
 ```go
 import "fmt"
 
-fn PublicFunc1() {
+func PublicFunc1() {
     return privateFunc1()
 }
 
-fn PublicFunc2() {
+func PublicFunc2() {
     return privateFunc2()
 }
 
-fn privateFunc1() {}
-fn privateFunc2() {}
+func privateFunc1() {}
+func privateFunc2() {}
 ```
 In golang, functions starting with a capital letter are public, so those all come first in the file.
 

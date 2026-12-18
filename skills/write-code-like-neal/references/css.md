@@ -4,7 +4,7 @@
 - Define all colors as CSS custom properties on `:root` (e.g. `--fg`, `--bg`, `--muted`, `--line`, `--accent`). Never hardcode color values inline or scattered across selectors.
 - Support dark mode via `@media (prefers-color-scheme: dark)` redefining the same custom properties. Don't build a separate stylesheet or a JS-driven toggle unless asked.
 - Prefer soft color schemes over stark, high-contrast ones:
-  - Avoid pure `#fff` backgrounds and pure `#000` text. Use warm off-whites/creams for light backgrounds and softened darks for dark mode.
+  - Avoid pure `#fff` backgrounds and pure `#000` text. Use warm off-whites/creams for light backgrounds and softened darks for dark mode. Catppuccin Mocha is a great dark-mode base palette.
   - Aim for comfortable reading contrast, not maximal contrast.
 
 ## Typography
