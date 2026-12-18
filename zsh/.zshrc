@@ -1,4 +1,3 @@
-startTime=$(date +%s%3N)
 # If you come from bash you might have to change your $PATH.
 # TODO: The /home/linuxbrew/.linuxbrew/bin path is unique to Fedora. Factor this out into an env-specific file.
 export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:/home/linuxbrew/.linuxbrew/bin:$PATH
@@ -149,8 +148,3 @@ fi
 
 # opencode
 export PATH=$HOME/.opencode/bin:$PATH
-
-# log execution time
-finishTime=$(date +%s%3N)
-execTime=$((finishTime - startTime))
-echo "zshrc startup took ${execTime}ms"
