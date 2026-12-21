@@ -13,7 +13,7 @@ The bulk of this skill document is dedicated to how source code should be organi
 There is, of course, a balance to strike. In the case of performance, for example, default to code that is readable over code that is hideous and squeezes out a few extra nanoseconds of performance. Performance-sensitive paths can be optimized as they are discovered.
 
 ## Convention Over Opinion
-In all things related to code organization and style, follow conventions set forth by the project if any such documents are linked in its `AGENTS.md` or other agent-targeted files. Consistency is critical, and so any such documented conventions supersede the conventions described in this skill. If editing an existing module in the absence of such documents, make an effort to follow implicit conventions which exist in the module. In greenfield modules with no documented conventions, follow the conventions enumerated in this skill.
+In all things related to code organization and style, follow conventions set forth by the project if any such documents are linked in its `AGENTS.md` or other agent-targeted files. Consistency is critical, and so any such documented conventions supersede the conventions described in this skill. If editing an existing module in the absence of such documents, make an effort to follow implicit conventions which exist in the module. In greenfield modules with no documented conventions, follow the conventions of the language and its standard tooling (formatters, linters, etc.), and then the conventions enumerated in this skill. My preferences come last: if a language's convention conflicts with this skill, the language wins, even if I'd have chosen differently.
 
 DO NOT, in any case, read samples of code from other modules in the project to get a "feel" for the project's conventions. That action would pollute the context window, and will likely be unhelpful as a project with no documented code conventions is likely to be internally inconsistent.
 
@@ -21,6 +21,7 @@ In short, conventions have the following order of precedence, from highest to lo
 
 * Conventions explicitly declared in agent-targeted documents.
 * Conventions implied by the module being modified.
+* Conventions of the language and tooling in use.
 * Conventions enumerated in this skill.
 
 ## Comments
@@ -94,7 +95,7 @@ Name *casing* (e.g. snake_case, kebab-case, PascalCase, and camelCase) should fo
 
 Do not ever give variables completely generic names like `x`, or `data`, unless the generic is commonly used and understood by convention (e.g. calling an angle parameter `theta`, or a height variable `h`), or a generic is truly called for (e.g. a graphing utility that manipulates arbitrarily-structured data points can take a variable called `data`, though that is not ideal).
 
-In general, when using camelCase or PascalCase, and a symbol name includes an acronym like `HTTP`, `TCP`, etc., prefer to capitalize only the first letter of the acronym rather than all of the letters. For example `HttpConnection` is preferable to `HTTPConnection`.
+In general, when using camelCase or PascalCase, and a symbol name includes an acronym like `HTTP`, `TCP`, etc., prefer to capitalize only the first letter of the acronym rather than all of the letters. For example `HttpConnection` is preferable to `HTTPConnection`. Go is an exception, because its convention is to keep the whole acronym in one case: `HTTPConnection`, `userID`.
 
 ## Code Organization
 Organizing code in a way that makes it navigable to power contributors and progressively discoverable to new entrants is essential for collaboration. We'll consider two levels of organization here: how files / modules are organized in a project, and how content is organized within a file.
@@ -145,7 +146,7 @@ class Bar {
     private baz: Baz;
 }
 
-type Baz {
+type Baz = {
     height: number;
 };
 ```
@@ -155,16 +156,16 @@ Note that multiple calls to `export` all over the file are to be avoided in Type
 ```go
 import "fmt"
 
-func PublicFunc1() {
+func PublicFunc1() string {
     return privateFunc1()
 }
 
-func PublicFunc2() {
+func PublicFunc2() string {
     return privateFunc2()
 }
 
-func privateFunc1() {}
-func privateFunc2() {}
+func privateFunc1() string { return fmt.Sprint("one") }
+func privateFunc2() string { return fmt.Sprint("two") }
 ```
 In golang, functions starting with a capital letter are public, so those all come first in the file.
 

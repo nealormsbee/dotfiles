@@ -21,6 +21,7 @@ Choose elements for what they *mean*, and use CSS for how they look.
 - Use lists for lists (`<ul>`, `<ol>`), and `<dl>` for label/value pairs.
 - Use the specific element when there is one: `<time datetime>`, `<figure>` and `<figcaption>`, `<code>`, `<kbd>`, `<blockquote>`, `<address>`.
 - Always use typed `<input>`'s where appropriate: email, password, number.
+  - `type="number"` is for quantities: things you could count up or down, like an age or an item count. For digits that aren't a quantity, like ZIP codes, card numbers, and one-time codes, use `type="text"` with `inputmode="numeric"`. A number input can drop leading zeros, and scrolling can change its value.
 - Keep nesting shallow. Every wrapper should have a job. Grid and flexbox have made most wrapper `<div>`s unnecessary.
 
 ```html
