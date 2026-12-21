@@ -1,53 +1,27 @@
-local fmt = require("formatter")
-local util = require("formatter.util")
+-- Projects with their own prettier run it directly, because npx adds ~350ms to every save
+local prettier = { "prettier", "npx_prettier", stop_after_first = true }
 
-local function prettier()
-	return {
-		exe = "npx prettier",
-		args = {
-			"--stdin-filepath",
-			util.escape_path(util.get_current_buffer_file_path()),
+require("conform").setup({
+	formatters = {
+		npx_prettier = {
+			command = "npx",
+			args = { "--yes", "prettier", "--stdin-filepath", "$FILENAME" },
 		},
-		stdin = true,
-	}
-end
-
-local function stylua()
-	return {
-		exe = "stylua",
-		args = { "-" },
-		stdin = true,
-	}
-end
-
-local function gofmt()
-	return {
-		exe = "gofmt",
-		stdin = true,
-	}
-end
-
-fmt.setup({
-	filetype = {
-		css = { prettier },
-		go = { gofmt },
-		javascript = { prettier },
-		javascriptreact = { prettier },
-		json = { prettier },
-		lua = { stylua },
-		typescript = { prettier },
-		typescriptreact = { prettier },
 	},
-})
-
-local formatGrp = vim.api.nvim_create_augroup("FormatAutogroup", { clear = true })
-vim.api.nvim_create_autocmd("BufWritePost", { command = "FormatWrite", group = formatGrp })
-
--- Rust goes through rust-analyzer, which reads the edition from Cargo.toml. Piping to rustfmt would need it hardcoded.
-vim.api.nvim_create_autocmd("BufWritePre", {
-	pattern = "*.rs",
-	group = formatGrp,
-	callback = function(ev)
-		vim.lsp.buf.format({ bufnr = ev.buf, name = "rust_analyzer" })
-	end,
+	formatters_by_ft = {
+		css = prettier,
+		go = { "gofmt" },
+		javascript = prettier,
+		javascriptreact = prettier,
+		json = prettier,
+		jsonc = prettier,
+		lua = { "stylua" },
+		python = { "ruff_organize_imports", "ruff_format" },
+		typescript = prettier,
+		typescriptreact = prettier,
+	},
+	format_on_save = {
+		lsp_format = "fallback", -- filetypes not listed above (e.g. rust) are formatted by their language server
+		timeout_ms = 3000,
+	},
 })

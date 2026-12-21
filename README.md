@@ -10,6 +10,7 @@ This repo contains configurations for:
 
 * [Neovim](https://neovim.io/)
 * [Oh My ZSH](https://github.com/ohmyzsh/ohmyzsh)
+* [Prettier](https://prettier.io/)
 * [Zsh](https://www.zsh.org/)
 * [Agent Skills](#skills)
 
@@ -44,8 +45,8 @@ While I'd encourage looking at the setup for each tool and adopting the pieces y
 First, make sure the tools are installed. Beyond the ones listed above, the configs expect:
 
 * [Homebrew](https://brew.sh/), [Rust](https://rustup.rs/) and [Volta](https://volta.sh/) for the shell. Zinit installs itself the first time a shell starts.
-* `gopls`, `lua-language-server`, `rust-analyzer` and Typescript 7 (per project, via `npx tsc`) as Neovim language servers.
-* `gofmt`, `rustfmt`, `stylua` and `prettier` (via `npx`) to format on save in Neovim.
+* `gopls`, `lua-language-server`, `ruff`, `rust-analyzer` and Typescript 7 (per project or global) as Neovim language servers.
+* `gofmt`, `ruff`, `rustfmt`, `stylua` and `prettier` (per project, or else via `npx`) to format on save in Neovim.
 * [ripgrep](https://github.com/BurntSushi/ripgrep) for live grep in Neovim.
 
 Then create `oh-my-zsh/custom/env.zsh` if the machine needs one (see [Env](#env)), and run something like the following from the root of this repo:
@@ -68,6 +69,10 @@ mkdir ~/.zsh_backups
 mv ~/.zshenv ~/.zshrc ~/.zsh_backups
 ln -s "$(pwd)/zsh/.zshenv" ~/.zshenv
 ln -s "$(pwd)/zsh/.zshrc" ~/.zshrc
+
+# Prettier defaults for any project in the home directory without its own Prettier config
+mv ~/.prettierrc ~/.prettierrc.bak
+ln -s "$(pwd)/prettier/.prettierrc" ~/.prettierrc
 
 # This will put the `daily` script in an executable path
 sudo ln -s "$(pwd)/scripts/daily" /usr/local/bin/daily

@@ -20,16 +20,12 @@ vim.diagnostic.config({
 	},
 })
 
--- Configure tsserver for Typescript 7
-vim.lsp.config("tsc", {
-	cmd = { "npx", "tsc", "--lsp", "--stdio" },
-})
-
 -- Enable language servers
 vim.lsp.enable("gopls")
 vim.lsp.enable("lua_ls")
+vim.lsp.enable("ruff")
 vim.lsp.enable("rust_analyzer")
-vim.lsp.enable("tsc")
+vim.lsp.enable("tsc") -- requires Typescript 7
 
 -- Configure completion menu behavior
 vim.opt.completeopt = { "menu", "menuone", "noselect", "popup" }
