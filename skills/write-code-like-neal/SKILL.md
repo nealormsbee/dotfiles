@@ -24,6 +24,14 @@ In short, conventions have the following order of precedence, from highest to lo
 * Conventions of the language and tooling in use.
 * Conventions enumerated in this skill.
 
+## Abstracting
+**Always** start with a concrete implementation for your use case, and abstract as patterns emerge over time. Far too often, I see code that is extracted to be hyper-general for a single concrete case, and then no new cases emerge, or they emerge in a shape that is not supported by the abstraction.
+
+- Abstract when a second real case needs the same behavior, *and* the two should change together. An imagined future case doesn't count.
+- Code that merely looks alike should stay separate. Coupling behaviors that should be independent is worse than a little duplication.
+- If copies must stay in sync but can't reasonably share code (e.g. across languages), say so in a comment at *each* copy, pointing to the others.
+- A good abstraction can be used without reading its implementation. If callers need to know the internals, the boundary is wrong.
+
 ## Comments
 Getting comments right is *very* important. Comments are so helpful when done well, and annoying or even detrimental when done poorly. 
 
