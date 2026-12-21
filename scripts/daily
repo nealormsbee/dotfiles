@@ -3,32 +3,32 @@
 # Update and clean up everything I use. Pass --speak to have each step read aloud.
 
 if [[ $1 == --speak ]]; then
-  if (( $+commands[say] )); then # osx
-    speechCommand=(say)
-  elif (( $+commands[spd-say] )); then # linux
-    speechCommand=(spd-say --wait)
-  else
-    echo "Can't --speak: neither say nor spd-say is installed" >&2
-  fi
+	if (( $+commands[say] )); then # osx
+		speechCommand=(say)
+	elif (( $+commands[spd-say] )); then # linux
+		speechCommand=(spd-say --wait)
+	else
+		echo "Can't --speak: neither say nor spd-say is installed" >&2
+	fi
 fi
 
 # Print a header for a step. The optional second argument is a phonetic version to speak instead.
 announce() {
-  local title="| $1 |"
-  local border=${(l:$#title::=:)}
-  print -rl -- $border $title $border
-  if (( $#speechCommand )); then
-    $speechCommand ${2:-$1}
-  fi
+	local title="| $1 |"
+	local border=${(l:$#title::=:)}
+	print -rl -- $border $title $border
+	if (( $#speechCommand )); then
+		$speechCommand ${2:-$1}
+	fi
 }
 
 # update dnf packages (fedora)
 if (( $+commands[dnf] )); then
-  announce "Upgrading dnf packages" "Upgrading dee en eff packages"
-  sudo dnf -y upgrade --refresh
+	announce "Upgrading dnf packages" "Upgrading dee en eff packages"
+	sudo dnf -y upgrade --refresh
 
-  announce "Removing unused dnf dependencies" "Removing unused dee en eff dependencies"
-  sudo dnf -y autoremove
+	announce "Removing unused dnf dependencies" "Removing unused dee en eff dependencies"
+	sudo dnf -y autoremove
 fi
 
 # update oh-my-zsh

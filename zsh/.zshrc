@@ -69,3 +69,8 @@ fi
 
 # opencode
 export PATH=$HOME/.opencode/bin:$PATH
+
+# Put Volta and Cargo back in front of Homebrew, so that its copies of node, rust, etc. never win. .zshenv already adds both
+# for non-interactive shells, but `brew shellenv` (above) puts Homebrew first.
+typeset -U path # $path is the array version of $PATH. -U keeps only the first copy of each entry, so re-adding one moves it
+path=($VOLTA_HOME/bin $HOME/.cargo/bin $path) # rebuild it with these two at the front, followed by everything else
