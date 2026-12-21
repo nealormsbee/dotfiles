@@ -5,6 +5,13 @@ export ZSH="$HOME/.oh-my-zsh"
 zstyle ':omz:update' mode disabled  # updated by `scripts/daily` instead
 DISABLE_UNTRACKED_FILES_DIRTY="true" # much faster git status in large repos
 plugins=() # loaded with zinit, below
+# Homebrew and zinit add their completions after oh-my-zsh has run `compinit`, which would have to run a second time to
+# find them. It's slow, so list the directories up front instead.
+fpath=(
+	{/opt/homebrew,/usr/local,/home/linuxbrew/.linuxbrew}/share/zsh/site-functions(N)
+	$HOME/.local/share/zinit/completions
+	$fpath
+)
 source $ZSH/oh-my-zsh.sh # also sources custom/*.zsh, including the machine-specific env.zsh
 
 export EDITOR='nvim'
@@ -37,7 +44,7 @@ zinit ice wait blockf atpull'zinit creinstall -q .' lucid
 zinit light zsh-users/zsh-completions
 
 # cmd syntax highlighting
-zinit ice wait atinit"zpcompinit; zpcdreplay" lucid
+zinit ice wait atinit"zpcdreplay" lucid # apply the `compdef` calls that zinit recorded while loading plugins
 zinit light zdharma-continuum/fast-syntax-highlighting
 
 # cmd suggestions
@@ -58,8 +65,14 @@ zinit snippet OMZP::jump/jump.plugin.zsh
 zinit ice compile'(pure|async).zsh' pick'async.zsh' src'pure.zsh'
 zinit light sindresorhus/pure
 
-# ensure that the homebrew env vars are set
-eval "$(brew shellenv zsh)"
+# ensure that the homebrew env vars are set. `brew shellenv` is slow and its output only changes when Homebrew does, so cache it
+brew_env="${XDG_CACHE_HOME:-$HOME/.cache}/brew-shellenv.zsh"
+if [[ ! -s $brew_env || ${commands[brew]:A:h:h}/Library/Homebrew/cmd/shellenv.sh -nt $brew_env ]]; then
+	mkdir -p "${brew_env:h}"
+	brew shellenv zsh >| "$brew_env"
+fi
+source "$brew_env"
+unset brew_env
 
 # Prompt update for kube-ps1
 if [ -f "$HOMEBREW_PREFIX/opt/kube-ps1/share/kube-ps1.sh" ]; then
